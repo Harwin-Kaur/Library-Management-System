@@ -11,10 +11,13 @@ export const Sidebar = () => {
         <Link className="nav-link" to="/user/books">Book</Link>
     </div>
     <div className="p-2">
-        <Link className="nav-link" to="/user/user-list">All Users</Link>
+        <Link className="nav-link" to="/user/reviews">Reviews</Link>{" "}
         </div>
     <div className="p-2">
-        <Link className="nav-link" to="/user/borrow">Borrow History</Link>
+        <Link className="nav-link" to="/user/all">All Users</Link>{" "}
+        </div>
+    <div className="p-2">
+        <Link className="nav-link" to="/user/borrow-history">Borrow History</Link>{" "}
         </div>
     <div className="p-2">
         <Link className="nav-link" to="/user/profile">Profile</Link>

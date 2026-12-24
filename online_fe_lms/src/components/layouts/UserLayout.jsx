@@ -4,10 +4,11 @@ import Footer from './Footer';
 import { Outlet } from 'react-router-dom';
 import {Container, Row, Col} from 'react-bootstrap';
 import Sidebar from '../Sidebar';
+import AuthRoute from '../auth/AuthRoute';
 
 export const UserLayout = ({children}) => {
   return (
-    <div>
+    <AuthRoute>
       <Header />
 
         <Container fluid> 
@@ -30,7 +31,7 @@ export const UserLayout = ({children}) => {
         </Container>
       <Footer />
 
-    </div>
+    </AuthRoute>
   )
 }
 
