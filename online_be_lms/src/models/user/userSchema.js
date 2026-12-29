@@ -3,6 +3,10 @@ import mongoose from "mongoose";
 const userSchema = new mongoose.Schema({
     fName: {
         type: String,
+        default: "inactive",
+    },
+    fName: {
+        type: String,
         required: true
     },
     lName: {

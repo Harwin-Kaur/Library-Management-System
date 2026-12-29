@@ -20,6 +20,7 @@ app.use(express.json());
 //api endpoints
 
 import authRoute from "./src/routes/authRoute.js";
+import { errorHandler } from './src/middleware/errorHandler.js';
 
 app.use("/api/v1/auth", authRoute);
 
@@ -31,6 +32,8 @@ app.get("/", (req, res) => {
     }); 
 
 });
+
+app.use(errorHandler);
 
 dbConnect()
     .then(()=> {
