@@ -10,8 +10,7 @@ import { dbConnect } from './src/config/dbConfig.js';
 //middlewares
 
 import cors from 'cors';
-import morgan from 'morgan';
-
+import morgan from 'morgan';    
 
 app.use(cors());
 app.use(morgan('dev'));
@@ -21,15 +20,15 @@ app.use(express.json());
 
 import authRoute from "./src/routes/authRoute.js";
 import { errorHandler } from './src/middleware/errorHandler.js';
+import { reponseClient } from './src/middleware/responseClient.js';
 
 app.use("/api/v1/auth", authRoute);
 
 //server status
 app.get("/", (req, res) => {
 
-    res.json({
-        message: "Server is running",   
-    }); 
+    const message = "Server is running";
+    reponseClient({req, res, message});
 
 });
 
