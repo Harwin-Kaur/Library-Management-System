@@ -1,4 +1,4 @@
-import { reponseClient } from './src/middleware/responseClient.js';
+import { reponseClient } from './responseClient.js';
 
 export const errorHandler = (error, req, res, next) => {
     const statusCode = error.statusCode || 500;

@@ -1,5 +1,9 @@
 import { hashPassword } from "../../utils/bcrypt.js";
+import { reponseClient } from "../middleware/responseClient.js";
+import { createNewSession } from "../models/user/session/SessionModal.js";
 import { createNewUser } from "../models/user/userModel.js";
+import { v4 as uuidv4} from 'uuid';
+
 
 export const insertNewUser = async (req, res, next)=> {
     try {
@@ -16,12 +20,23 @@ export const insertNewUser = async (req, res, next)=> {
 
         if(user?._id){
             // create a unique user activation link and send to their email
-             res.json({
-            status: "success",
-            message: "TODO",
+
+             const session =  await createNewSession({
+                token: uuidv4(),
+                association: user.obj,
              });
-             return;
+            
+             if(session?._id){
+                const url = "http//:localhost:5371?sessionId="+session._id+"&t="+session.token;
+
+                //send this url to their email
+                console.log(url);
+                const message = "We have sent you an email with activation link, please check your email and follow the instruction to activate your account"
+             return reponseClient({req, res, message});
+             }
         }
+
+        throw new Error("Unable to craeate an account, try again later");
 
         // create a unique user activation link and send to their email
         res.json({
@@ -30,10 +45,10 @@ export const insertNewUser = async (req, res, next)=> {
         });
         
     } catch (error) {
-        if(error.message.includes("E1100 duplicate key erro collection")){
-            error.message = "The email already exist for another user, please try different email or reset the password";
-            error.statusCode = 200;   
-        }
+         if (error.message.includes("E11000")) {
+        error.message = "The email already exist for another user, please try different email or reset the password";
+        error.statusCode = 400;
+    }
         next(error);
     }
 };
