@@ -3,6 +3,8 @@ import { reponseClient } from "../middleware/responseClient.js";
 import { createNewSession } from "../models/user/session/SessionModal.js";
 import { createNewUser } from "../models/user/userModel.js";
 import { v4 as uuidv4} from 'uuid';
+import { userActivationUrlEmail } from "../services/email/emailService.js";
+
 
 
 export const insertNewUser = async (req, res, next)=> {
@@ -27,12 +29,21 @@ export const insertNewUser = async (req, res, next)=> {
              });
             
              if(session?._id){
-                const url = "http//:localhost:5371?sessionId="+session._id+"&t="+session.token;
+                const url = `${process.env.ROOT_URL}/activate-user?sessionID=${session._id}&t=${session.token}`
 
                 //send this url to their email
                 console.log(url);
-                const message = "We have sent you an email with activation link, please check your email and follow the instruction to activate your account"
-             return reponseClient({req, res, message});
+
+                const emailId = userActivationUrlEmail({    
+                    email: user.email,
+                    url,
+                    name: user.fname,
+                });
+
+                if(emailId){
+                    const message = "We have sent you an email with activation link, please check your email and follow the instruction to activate your account"
+                    return reponseClient({req, res, message});
+                }
              }
         }
 

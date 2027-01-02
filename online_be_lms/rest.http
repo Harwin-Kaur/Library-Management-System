@@ -16,7 +16,7 @@ Content-Type: application/json
 {
     "fName": "harwin",
     "lName": "kaur",
-    "email": "b1@a.com",
+    "email": "by@a.com",
     "phone": "042836927",
     "password": "hsgdy"
 }
